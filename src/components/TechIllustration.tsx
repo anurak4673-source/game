@@ -376,7 +376,7 @@ export const TechIllustration: React.FC<TechIllustrationProps> = ({
 
   return (
     <svg viewBox="0 0 64 64" className={className} aria-hidden="true">
-      <rect x="2" y="2" width="60" height="60" rx="14" fill="#0b1830" stroke={accent} strokeOpacity="0.4" strokeWidth="1.5" />
+      <rect x="2" y="2" width="60" height="60" rx="14" fill="#F8FAFC" stroke={accent} strokeOpacity="0.35" strokeWidth="1.8" />
       {renderGlyph()}
     </svg>
   );

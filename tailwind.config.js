@@ -8,21 +8,22 @@ export default {
         display: ['"Space Grotesk"', '"IBM Plex Sans Thai"', 'system-ui', 'sans-serif'],
       },
       colors: {
-        city: {
-          bg: '#081224',
-          panel: '#0f1d36',
-          card: '#152747',
-          border: '#253f6d',
-          cyan: '#22d3ee',
-          emerald: '#10b981',
-          amber: '#f59e0b',
-          rose: '#f43f5e',
-          violet: '#8b5cf6',
+        edu: {
+          bg: '#F6F8FC',
+          surface: '#FFFFFF',
+          primary: '#3B82F6',
+          secondary: '#64748B',
+          success: '#16A34A',
+          warning: '#F59E0B',
+          danger: '#DC2626',
+          text: '#1E293B',
+          muted: '#64748B',
+          border: '#E2E8F0',
         },
       },
       animation: {
-        'fade-in': 'fadeIn 0.35s ease-out',
-        'slide-up': 'slideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1)',
+        'fade-in': 'fadeIn 0.3s ease-out',
+        'slide-up': 'slideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1)',
         'pulse-soft': 'pulseSoft 2.4s ease-in-out infinite',
       },
       keyframes: {
@@ -31,7 +32,7 @@ export default {
           '100%': { opacity: '1' },
         },
         slideUp: {
-          '0%': { opacity: '0', transform: 'translateY(14px)' },
+          '0%': { opacity: '0', transform: 'translateY(12px)' },
           '100%': { opacity: '1', transform: 'translateY(0)' },
         },
         pulseSoft: {

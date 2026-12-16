@@ -22,15 +22,15 @@ const RESIDENTS: ResidentProfile[] = [
   {
     id: 'student',
     name: 'น้องพลอย',
-    role: 'นักเรียนมัธยม',
+    role: 'นักเรียน ม.4',
     skin: '#fde0c5',
     hair: '#1e293b',
-    shirt: '#38bdf8',
+    shirt: '#3b82f6',
     quotes: {
       crying: 'ฮืออ... เมืองระเบิด ควันพิษเต็มไปหมด ไปโรงเรียนไม่ได้เลย!',
-      bored: 'ก็พออยู่ได้นะ แต่เมืองยังดูจืด ๆ น่าเบื่อไปหน่อย',
-      smile: 'โรงเรียนและรถเดินทางสะดวกขึ้นเยอะเลยค่ะ ยิ้มได้เลย',
-      overjoyed: 'ว้าว! เมืองสนุก น่าอยู่มาก มีทั้งพลุและเทคโนโลยีเจ๋ง ๆ เต็มเลย!',
+      bored: 'ก็พออยู่ได้นะ แต่เมืองยังดูจืด ๆ และยังมีปัญหาค้างอยู่บ้าง',
+      smile: 'โรงเรียนและการเดินทางสะดวกขึ้นเยอะเลยค่ะ ยิ้มได้เลย',
+      overjoyed: 'ว้าว! เมืองน่าอยู่และสมดุลมาก เทคโนโลยีช่วยให้ชีวิตดีขึ้นจริง ๆ!',
     },
   },
   {
@@ -42,7 +42,7 @@ const RESIDENTS: ResidentProfile[] = [
     shirt: '#6366f1',
     quotes: {
       crying: 'แย่แล้ว! ระบบเมืองพัง ผลกระทบเชิงลบหนักจนทำงานไม่ได้!',
-      bored: 'ชีวิตประจำวันยังติดขัดบ้าง รู้สึกเฉย ๆ ไม่ค่อยตื่นเต้นเท่าไร',
+      bored: 'ชีวิตประจำวันยังติดขัดบ้าง รู้สึกเฉย ๆ ไม่ค่อยเห็นการเปลี่ยนแปลงนัก',
       smile: 'ระบบดิจิทัลและการเดินทางดีขึ้น ทำงานคล่องตัวขึ้นมากครับ',
       overjoyed: 'สุดยอดมาก! งานก้าวหน้า เศรษฐกิจดี เมืองมีชีวิตชีวาสุด ๆ!',
     },
@@ -53,9 +53,9 @@ const RESIDENTS: ResidentProfile[] = [
     role: 'เกษตรกรชุมชน',
     skin: '#ecc19c',
     hair: '#475569',
-    shirt: '#10b981',
+    shirt: '#16a34a',
     quotes: {
-      crying: 'น้ำเสีย ขยะพิษทำลายพืชผักหมดแล้ว เสียใจจริง ๆ!',
+      crying: 'น้ำเสียและขยะพิษทำลายพืชผักหมดแล้ว เสียใจจริง ๆ!',
       bored: 'รายได้พอทรงตัว แต่ยังต้องลุ้นเรื่องอากาศกับขยะอยู่เลย',
       smile: 'ผักผลไม้ขายดีขึ้น ชุมชนสะอาดน่าอยู่ขึ้นเยอะเลยจ้ะ',
       overjoyed: 'ดีใจที่สุด! อากาศบริสุทธิ์ เกษตรรุ่งเรือง ชุมชนมีความสุขมาก!',
@@ -66,7 +66,7 @@ const RESIDENTS: ResidentProfile[] = [
     name: 'คุณตาสมชาย',
     role: 'ผู้สูงอายุ',
     skin: '#f0cbb0',
-    hair: '#cbd5e1',
+    hair: '#94a3b8',
     shirt: '#f59e0b',
     quotes: {
       crying: 'หายใจไม่ออกเลยลูก เมืองระเบิดน่ากลัวมาก ตาเป็นห่วงทุกคน',
@@ -82,42 +82,42 @@ const ResidentFaceSVG: React.FC<{
   mood: CitizenMood;
   sizeClass?: string;
 }> = ({ resident, mood, sizeClass = 'w-14 h-14' }) => {
-  const bgGradient =
+  const bgFill =
     mood === 'crying'
-      ? '#450a0a'
+      ? '#FEF2F2'
       : mood === 'bored'
-        ? '#1e293b'
+        ? '#F8FAFC'
         : mood === 'smile'
-          ? '#0c4a6e'
-          : '#064e3b';
+          ? '#EFF6FF'
+          : '#ECFDF5';
 
   const ringColor =
     mood === 'crying'
-      ? '#f43f5e'
+      ? '#DC2626'
       : mood === 'bored'
-        ? '#94a3b8'
+        ? '#94A3B8'
         : mood === 'smile'
-          ? '#38bdf8'
-          : '#34d399';
+          ? '#3B82F6'
+          : '#16A34A';
 
   return (
     <svg viewBox="0 0 80 80" className={sizeClass} aria-label={`${resident.name} (${mood})`}>
       {/* Background circle */}
-      <circle cx="40" cy="40" r="37" fill={bgGradient} stroke={ringColor} strokeWidth="2.8" />
+      <circle cx="40" cy="40" r="37" fill={bgFill} stroke={ringColor} strokeWidth="2.8" />
 
       {/* Overjoyed floating sparkles */}
       {mood === 'overjoyed' && (
-        <g fill="#fde047">
+        <g fill="#f59e0b">
           <path d="M13 18l2 4 4 2-4 2-2 4-2-4-4-2 4-2z" />
           <path d="M67 16l1.5 3.2 3.2 1.5-3.2 1.5-1.5 3.2-1.5-3.2-3.2-1.5 3.2-1.5z" />
-          <circle cx="66" cy="54" r="2.2" fill="#34d399" />
-          <circle cx="14" cy="52" r="2" fill="#38bdf8" />
+          <circle cx="66" cy="54" r="2.2" fill="#16a34a" />
+          <circle cx="14" cy="52" r="2" fill="#3b82f6" />
         </g>
       )}
 
       {/* Bored sigh/ellipsis bubble */}
       {mood === 'bored' && (
-        <g fill="#94a3b8" opacity="0.85">
+        <g fill="#94a3b8" opacity="0.9">
           <circle cx="62" cy="18" r="2" />
           <circle cx="67" cy="18" r="2" />
           <circle cx="72" cy="18" r="2" />
@@ -162,11 +162,10 @@ const ResidentFaceSVG: React.FC<{
       {resident.id === 'elder' && (
         <>
           <path d="M22 36c1-9 7-15 18-15s17 6 18 15c-5-5-11-7-18-7s-13 2-18 7z" fill={resident.hair} />
-          {/* Friendly mustache */}
           <path
             d="M33 47c2.5-2 5-2 7 0 2-2 4.5-2 7 0"
             fill="none"
-            stroke="#cbd5e1"
+            stroke="#94a3b8"
             strokeWidth="2.8"
             strokeLinecap="round"
           />
@@ -184,74 +183,59 @@ const ResidentFaceSVG: React.FC<{
 
       {/* ==================== FACIAL EXPRESSIONS BY 4 MOOD TIERS ==================== */}
 
-      {/* TIER 1 (0-40): CRYING (ร้องไห้ • เมืองระเบิด) */}
+      {/* TIER 1 (0-40): CRYING */}
       {mood === 'crying' && (
         <g>
-          {/* Worried upturned eyebrows */}
           <path d="M27 33l8-3" stroke="#1e293b" strokeWidth="2.2" strokeLinecap="round" />
           <path d="M53 33l-8-3" stroke="#1e293b" strokeWidth="2.2" strokeLinecap="round" />
-          {/* Tightly squeezed crying eyes */}
           <path d="M28 38l6 2-6 2" fill="none" stroke="#1e293b" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
           <path d="M52 38l-6 2 6 2" fill="none" stroke="#1e293b" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
-          {/* Streaming cyan tear waterfalls */}
-          <path d="M30 42v12" stroke="#38bdf8" strokeWidth="3.2" strokeLinecap="round" opacity="0.9" />
-          <path d="M50 42v12" stroke="#38bdf8" strokeWidth="3.2" strokeLinecap="round" opacity="0.9" />
-          <circle cx="30" cy="56" r="2.2" fill="#7dd3fc" />
-          <circle cx="50" cy="56" r="2.2" fill="#7dd3fc" />
-          {/* Trembling crying open sad mouth */}
-          <path d="M33 52c2-4.5 12-4.5 14 0" fill="#9f1239" stroke="#1e293b" strokeWidth="1.8" strokeLinecap="round" />
+          <path d="M30 42v12" stroke="#38bdf8" strokeWidth="3.2" strokeLinecap="round" opacity="0.95" />
+          <path d="M50 42v12" stroke="#38bdf8" strokeWidth="3.2" strokeLinecap="round" opacity="0.95" />
+          <circle cx="30" cy="56" r="2.2" fill="#0ea5e9" />
+          <circle cx="50" cy="56" r="2.2" fill="#0ea5e9" />
+          <path d="M33 52c2-4.5 12-4.5 14 0" fill="#be123c" stroke="#1e293b" strokeWidth="1.8" strokeLinecap="round" />
         </g>
       )}
 
-      {/* TIER 2 (41-60): BORED / NEUTRAL (เฉยๆ เบื่อหน่าย) */}
+      {/* TIER 2 (41-60): BORED / NEUTRAL */}
       {mood === 'bored' && (
         <g>
-          {/* Flat unimpressed eyebrows */}
           <path d="M28 33h9" stroke="#1e293b" strokeWidth="2.1" strokeLinecap="round" />
           <path d="M43 33h9" stroke="#1e293b" strokeWidth="2.1" strokeLinecap="round" />
-          {/* Half-closed droopy bored eyes */}
           <ellipse cx="33" cy="39.5" rx="3.2" ry="2.2" fill="#ffffff" />
           <ellipse cx="47" cy="39.5" rx="3.2" ry="2.2" fill="#ffffff" />
           <circle cx="33.8" cy="40" r="1.5" fill="#1e293b" />
           <circle cx="47.8" cy="40" r="1.5" fill="#1e293b" />
           <path d="M29 38.2h8M43 38.2h8" stroke="#1e293b" strokeWidth="2.2" strokeLinecap="round" />
-          {/* Flat bored mouth */}
           <path d="M34 50.5h12" stroke="#1e293b" strokeWidth="2.3" strokeLinecap="round" />
         </g>
       )}
 
-      {/* TIER 3 (61-80): SLIGHT SMILE (ยิ้มเล็กน้อย) */}
+      {/* TIER 3 (61-80): SLIGHT SMILE */}
       {mood === 'smile' && (
         <g>
-          {/* Soft relaxed eyebrows */}
           <path d="M28 33c2-1.5 6-1.5 8 0" fill="none" stroke="#1e293b" strokeWidth="2" strokeLinecap="round" />
           <path d="M44 33c2-1.5 6-1.5 8 0" fill="none" stroke="#1e293b" strokeWidth="2" strokeLinecap="round" />
-          {/* Friendly bright eyes */}
           <circle cx="33" cy="39" r="2.7" fill="#1e293b" />
           <circle cx="47" cy="39" r="2.7" fill="#1e293b" />
           <circle cx="34" cy="38" r="0.9" fill="#ffffff" />
           <circle cx="48" cy="38" r="0.9" fill="#ffffff" />
-          {/* Light rosy cheeks */}
           <ellipse cx="27" cy="44" rx="3.2" ry="1.8" fill="#fb7185" opacity="0.35" />
           <ellipse cx="53" cy="44" rx="3.2" ry="1.8" fill="#fb7185" opacity="0.35" />
-          {/* Gentle slight smile */}
           <path d="M34.5 49c3 3 8 3 11 0" fill="none" stroke="#1e293b" strokeWidth="2.3" strokeLinecap="round" />
         </g>
       )}
 
-      {/* TIER 4 (81-100): OVERJOYED (ดีใจมากๆ) */}
+      {/* TIER 4 (81-100): OVERJOYED */}
       {mood === 'overjoyed' && (
         <g>
-          {/* Raised joyful eyebrows */}
           <path d="M28 31.5c2.5-2.2 6-2.2 8.5 0" fill="none" stroke="#1e293b" strokeWidth="2.1" strokeLinecap="round" />
           <path d="M43.5 31.5c2.5-2.2 6-2.2 8.5 0" fill="none" stroke="#1e293b" strokeWidth="2.1" strokeLinecap="round" />
-          {/* Happy laughing ^ ^ eyes */}
           <path d="M28.5 40c2-4 7-4 9 0" fill="none" stroke="#1e293b" strokeWidth="2.6" strokeLinecap="round" />
           <path d="M42.5 40c2-4 7-4 9 0" fill="none" stroke="#1e293b" strokeWidth="2.6" strokeLinecap="round" />
-          {/* Warm glowing rosy cheeks */}
           <ellipse cx="26.5" cy="44.5" rx="4" ry="2.2" fill="#fb7185" opacity="0.55" />
           <ellipse cx="53.5" cy="44.5" rx="4" ry="2.2" fill="#fb7185" opacity="0.55" />
-          {/* Big beaming open happy smile */}
           <path
             d="M31.5 47.5h17c0 6.2-4 9.2-8.5 9.2s-8.5-3-8.5-9.2z"
             fill="#e11d48"
@@ -267,10 +251,10 @@ const ResidentFaceSVG: React.FC<{
 };
 
 const TIER_LEGEND: { mood: CitizenMood; range: string; label: string; activeClass: string }[] = [
-  { mood: 'crying', range: '0–40', label: 'ร้องไห้ (ระเบิด)', activeClass: 'border-rose-400 bg-rose-500/25 text-rose-200' },
-  { mood: 'bored', range: '41–60', label: 'เฉยๆ เบื่อหน่าย', activeClass: 'border-amber-400 bg-amber-500/20 text-amber-200' },
-  { mood: 'smile', range: '61–80', label: 'ยิ้มเล็กน้อย', activeClass: 'border-sky-400 bg-sky-500/25 text-sky-200' },
-  { mood: 'overjoyed', range: '81–100', label: 'ดีใจมากๆ', activeClass: 'border-emerald-400 bg-emerald-500/25 text-emerald-200' },
+  { mood: 'crying', range: '0–40', label: 'ร้องไห้ (ระเบิด)', activeClass: 'border-red-300 bg-red-50 text-red-700' },
+  { mood: 'bored', range: '41–60', label: 'เฉยๆ เบื่อหน่าย', activeClass: 'border-amber-300 bg-amber-50 text-amber-700' },
+  { mood: 'smile', range: '61–80', label: 'ยิ้มเล็กน้อย', activeClass: 'border-blue-300 bg-blue-50 text-blue-700' },
+  { mood: 'overjoyed', range: '81–100', label: 'ดีใจมากๆ', activeClass: 'border-green-300 bg-green-50 text-green-700' },
 ];
 
 export const CitizenReactionsPanel: React.FC<CitizenReactionsPanelProps> = ({
@@ -279,39 +263,48 @@ export const CitizenReactionsPanel: React.FC<CitizenReactionsPanelProps> = ({
   moodLabel,
   compact = false,
 }) => {
-  const borderClass =
+  const cardBorderClass =
     mood === 'crying'
-      ? 'border-rose-500/60 bg-rose-950/88'
+      ? 'border-red-200 bg-white/95'
       : mood === 'bored'
-        ? 'border-slate-500/80 bg-slate-900/92'
+        ? 'border-amber-200 bg-white/95'
         : mood === 'smile'
-          ? 'border-sky-400/55 bg-slate-900/92'
-          : 'border-emerald-400/60 bg-gradient-to-br from-emerald-950/88 via-slate-900/94 to-cyan-950/88';
+          ? 'border-blue-200 bg-white/95'
+          : 'border-green-200 bg-white/95';
 
   const scoreColor =
     mood === 'crying'
-      ? 'text-rose-300'
+      ? 'text-red-600'
       : mood === 'bored'
-        ? 'text-amber-300'
+        ? 'text-amber-600'
         : mood === 'smile'
-          ? 'text-sky-300'
-          : 'text-emerald-300';
+          ? 'text-blue-600'
+          : 'text-green-600';
+
+  const badgeBg =
+    mood === 'crying'
+      ? 'bg-red-50 border-red-200'
+      : mood === 'bored'
+        ? 'bg-amber-50 border-amber-200'
+        : mood === 'smile'
+          ? 'bg-blue-50 border-blue-200'
+          : 'bg-green-50 border-green-200';
 
   if (compact) {
     return (
       <div
-        className={`pointer-events-auto w-80 max-w-[calc(100vw-2rem)] rounded-2xl border p-3.5 shadow-2xl backdrop-blur-xl animate-slide-up ${borderClass}`}
+        className={`pointer-events-auto w-80 max-w-[calc(100vw-2rem)] rounded-2xl border p-3.5 shadow-lg backdrop-blur-md animate-slide-up ${cardBorderClass}`}
       >
         <div className="flex items-center justify-between gap-2">
           <div>
-            <div className="text-xs font-extrabold text-white">ความพึงพอใจผู้อยู่อาศัย (4 คน)</div>
+            <div className="text-xs font-bold text-slate-800">สีหน้าผู้อยู่อาศัย (4 คน)</div>
             <div className={`text-[11px] font-bold ${scoreColor}`}>{moodLabel}</div>
           </div>
-          <div className="rounded-xl bg-slate-950/75 px-2.5 py-1 text-right">
+          <div className={`rounded-xl border px-2.5 py-1 text-right ${badgeBg}`}>
             <div className={`font-display text-lg font-extrabold leading-none ${scoreColor}`}>
               {satisfaction}
             </div>
-            <div className="text-[9px] text-slate-400">/100</div>
+            <div className="text-[9px] text-slate-500">/100</div>
           </div>
         </div>
 
@@ -330,14 +323,14 @@ export const CitizenReactionsPanel: React.FC<CitizenReactionsPanelProps> = ({
               >
                 <ResidentFaceSVG resident={res} mood={mood} sizeClass="h-14 w-14" />
               </div>
-              <span className="mt-1 text-[10px] font-bold text-slate-100">{res.name}</span>
-              <span className="text-[9px] text-slate-400">{res.role}</span>
+              <span className="mt-1 text-[10px] font-bold text-slate-800">{res.name}</span>
+              <span className="text-[9px] text-slate-500">{res.role}</span>
             </div>
           ))}
         </div>
 
         {/* Representative Voice Quote */}
-        <div className="mt-2.5 rounded-xl border border-white/10 bg-slate-950/65 px-2.5 py-2 text-[11px] leading-relaxed text-slate-200">
+        <div className="mt-2.5 rounded-xl border border-slate-200 bg-[#F6F8FC] px-2.5 py-2 text-[11px] leading-relaxed text-slate-700">
           <strong className={scoreColor}>{RESIDENTS[0].name}:</strong> &ldquo;{RESIDENTS[0].quotes[mood]}&rdquo;
         </div>
 
@@ -349,7 +342,7 @@ export const CitizenReactionsPanel: React.FC<CitizenReactionsPanelProps> = ({
               className={`rounded-lg border px-2 py-1 font-semibold ${
                 tier.mood === mood
                   ? tier.activeClass
-                  : 'border-slate-800 bg-slate-950/40 text-slate-500'
+                  : 'border-slate-200 bg-slate-50 text-slate-400'
               }`}
             >
               {tier.range}: {tier.label}
@@ -362,13 +355,13 @@ export const CitizenReactionsPanel: React.FC<CitizenReactionsPanelProps> = ({
 
   // Full Panel for Impact Analysis & Summary Dashboard
   return (
-    <div className={`print-card rounded-3xl border p-5 shadow-xl ${borderClass}`}>
+    <div className={`print-card rounded-2xl border p-5 shadow-sm ${cardBorderClass}`}>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <span className="inline-flex items-center rounded-full bg-white/10 px-3 py-0.5 text-[11px] font-bold text-cyan-200">
+          <span className="inline-flex items-center rounded-full border border-blue-200 bg-blue-50 px-3 py-0.5 text-[11px] font-bold text-blue-700">
             เสียงสะท้อนและสีหน้าของผู้อยู่อาศัยในเมือง (4 ช่วงวัย)
           </span>
-          <h3 className="print-text-dark mt-1.5 text-lg font-extrabold text-white">
+          <h3 className="mt-1.5 text-lg font-bold text-slate-800">
             ระดับคะแนนความพึงพอใจ: <span className={scoreColor}>{satisfaction}/100</span> — {moodLabel}
           </h3>
         </div>
@@ -376,10 +369,10 @@ export const CitizenReactionsPanel: React.FC<CitizenReactionsPanelProps> = ({
           {TIER_LEGEND.map((tier) => (
             <span
               key={tier.mood}
-              className={`rounded-full border px-2.5 py-1 font-bold ${
+              className={`rounded-full border px-2.5 py-1 font-semibold ${
                 tier.mood === mood
                   ? tier.activeClass
-                  : 'border-slate-800 bg-slate-950/40 text-slate-500'
+                  : 'border-slate-200 bg-slate-50 text-slate-400'
               }`}
             >
               {tier.range} {tier.label}
@@ -392,7 +385,7 @@ export const CitizenReactionsPanel: React.FC<CitizenReactionsPanelProps> = ({
         {RESIDENTS.map((res) => (
           <div
             key={res.id}
-            className="flex flex-col items-center rounded-2xl border border-white/10 bg-slate-950/60 p-3.5 text-center"
+            className="flex flex-col items-center rounded-2xl border border-slate-200 bg-[#F6F8FC] p-3.5 text-center"
           >
             <div
               className={
@@ -405,9 +398,9 @@ export const CitizenReactionsPanel: React.FC<CitizenReactionsPanelProps> = ({
             >
               <ResidentFaceSVG resident={res} mood={mood} sizeClass="h-20 w-20" />
             </div>
-            <div className="print-text-dark mt-2 text-sm font-bold text-white">{res.name}</div>
-            <div className="print-muted text-[11px] text-slate-400">{res.role}</div>
-            <p className="print-muted mt-2 rounded-xl bg-slate-900/80 px-2.5 py-2 text-[11px] leading-relaxed text-slate-200">
+            <div className="mt-2 text-sm font-bold text-slate-800">{res.name}</div>
+            <div className="text-[11px] text-slate-500">{res.role}</div>
+            <p className="mt-2 rounded-xl border border-slate-200 bg-white px-2.5 py-2 text-[11px] leading-relaxed text-slate-600">
               &ldquo;{res.quotes[mood]}&rdquo;
             </p>
           </div>

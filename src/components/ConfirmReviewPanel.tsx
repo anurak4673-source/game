@@ -9,6 +9,7 @@ import {
   Zap,
 } from 'lucide-react';
 import { CAUSES } from '../data/causes';
+import { DISCOVERY_MISSIONS } from '../data/discoveryMissions';
 import { TECH_MAP } from '../data/technologies';
 import type { CauseId, CauseSelection } from '../types/game';
 import { TechIllustration } from './TechIllustration';
@@ -34,20 +35,20 @@ export const ConfirmReviewPanel: React.FC<ConfirmReviewPanelProps> = ({
   const missingCauses = CAUSES.filter((c) => (selections[c.id]?.techIds.length ?? 0) === 0);
 
   return (
-    <div className="h-full w-full overflow-y-auto bg-slate-950/90 p-4 backdrop-blur-md sm:p-6 animate-fade-in">
-      <div className="mx-auto max-w-5xl space-y-5">
-        {/* Header */}
-        <div className="rounded-3xl border border-cyan-400/30 bg-slate-900/95 p-6 shadow-xl">
+    <div className="h-full w-full overflow-y-auto bg-[#F6F8FC] p-4 sm:p-6 animate-fade-in">
+      <div className="mx-auto max-w-4xl space-y-5 pb-8">
+        {/* Header Card */}
+        <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-cyan-500/15 px-3 py-1 text-xs font-bold text-cyan-300">
-                ขั้นที่ 4: ตรวจสอบแผนการพัฒนาเมืองก่อนยืนยัน
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700">
+                ตรวจสอบแผนพัฒนาเมืองก่อนจำลอง 3 มิติ
               </span>
-              <h2 className="mt-2 text-2xl font-extrabold text-white">
+              <h2 className="mt-2 text-2xl font-bold text-slate-800">
                 แผนพัฒนาเมืองของกลุ่ม {groupName}
               </h2>
-              <p className="mt-1 text-xs text-slate-400">
-                ตรวจสอบเทคโนโลยีและเหตุผลทั้ง 5 ด้านก่อนเริ่มการจำลองเมือง 3 มิติและการประเมินผลกระทบ
+              <p className="mt-1 text-xs text-slate-500">
+                ตรวจสอบรายการเทคโนโลยีและเหตุผลทั้ง 5 ภารกิจก่อนกดยืนยันเริ่มการจำลอง
               </p>
             </div>
 
@@ -55,7 +56,7 @@ export const ConfirmReviewPanel: React.FC<ConfirmReviewPanelProps> = ({
               <button
                 type="button"
                 onClick={() => onEditCause(0)}
-                className="flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-800 px-4 py-2.5 text-xs font-semibold text-slate-200 hover:bg-slate-700"
+                className="flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
               >
                 <ArrowLeft className="h-4 w-4" />
                 กลับไปแก้ไข
@@ -64,7 +65,7 @@ export const ConfirmReviewPanel: React.FC<ConfirmReviewPanelProps> = ({
                 type="button"
                 disabled={missingCauses.length > 0}
                 onClick={onConfirmAndSimulate}
-                className="flex items-center gap-2 rounded-2xl bg-gradient-to-r from-emerald-400 to-cyan-400 px-6 py-3 text-sm font-extrabold text-slate-950 shadow-lg shadow-emerald-500/25 transition hover:brightness-110 disabled:opacity-40"
+                className="flex items-center gap-2 rounded-xl bg-green-600 px-6 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-green-700 disabled:opacity-40"
               >
                 <Rocket className="h-4 w-4" />
                 ยืนยันและเริ่มจำลองเมือง 3D
@@ -72,116 +73,117 @@ export const ConfirmReviewPanel: React.FC<ConfirmReviewPanelProps> = ({
             </div>
           </div>
 
-          {/* Resource & Balance Pre-flight Summary */}
+          {/* 3 Clean Resource Summary Cards */}
           <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-3">
-            <div className="rounded-2xl border border-slate-800 bg-slate-950/60 p-3.5">
-              <div className="text-xs text-slate-400">เทคโนโลยีที่ติดตั้งทั้งหมด (ไม่ซ้ำ)</div>
-              <div className="mt-1 font-display text-2xl font-extrabold text-cyan-300">
-                {uniqueTechs.length} <span className="text-xs font-normal text-slate-400">รายการ</span>
+            <div className="rounded-xl border border-slate-200 bg-[#F6F8FC] p-3.5">
+              <div className="text-xs text-slate-500">เทคโนโลยีที่เลือกทั้งหมด</div>
+              <div className="mt-1 font-display text-2xl font-bold text-blue-600">
+                {uniqueTechs.length}{' '}
+                <span className="text-xs font-normal text-slate-500">รายการ</span>
               </div>
               {uniqueTechs.length > 15 && (
-                <p className="mt-1 flex items-center gap-1 text-[11px] text-amber-300">
+                <p className="mt-1 flex items-center gap-1 text-[11px] text-amber-700">
                   <AlertTriangle className="h-3.5 w-3.5 shrink-0" />
-                  เลือกจำนวนมาก อาจเกิดภาระงบลงทุนและขยะอิเล็กทรอนิกส์สูง
+                  เลือกจำนวนมาก อาจเพิ่มภาระงบและขยะอิเล็กทรอนิกส์
                 </p>
               )}
             </div>
 
-            <div className="rounded-2xl border border-slate-800 bg-slate-950/60 p-3.5">
-              <div className="flex items-center gap-1.5 text-xs text-slate-400">
-                <Coins className="h-3.5 w-3.5 text-amber-400" />
+            <div className="rounded-xl border border-slate-200 bg-[#F6F8FC] p-3.5">
+              <div className="flex items-center gap-1.5 text-xs text-slate-500">
+                <Coins className="h-3.5 w-3.5 text-amber-500" />
                 ดัชนีงบประมาณลงทุนรวม
               </div>
-              <div className="mt-1 font-display text-2xl font-extrabold text-amber-300">
+              <div className="mt-1 font-display text-2xl font-bold text-amber-600">
                 {totalInvestment}{' '}
-                <span className="text-xs font-normal text-slate-400">
+                <span className="text-xs font-normal text-slate-500">
                   ({totalInvestment > 48 ? 'ลงทุนสูงมาก' : totalInvestment > 28 ? 'สมดุล' : 'ประหยัด'})
                 </span>
               </div>
             </div>
 
-            <div className="rounded-2xl border border-slate-800 bg-slate-950/60 p-3.5">
-              <div className="flex items-center gap-1.5 text-xs text-slate-400">
-                <Zap className="h-3.5 w-3.5 text-yellow-400" />
-                สมดุลพลังงานสุทธิของเมือง
+            <div className="rounded-xl border border-slate-200 bg-[#F6F8FC] p-3.5">
+              <div className="flex items-center gap-1.5 text-xs text-slate-500">
+                <Zap className="h-3.5 w-3.5 text-blue-500" />
+                สมดุลพลังงานสุทธิ
               </div>
               <div
-                className={`mt-1 font-display text-2xl font-extrabold ${
-                  netEnergy >= 0 ? 'text-emerald-300' : netEnergy >= -7 ? 'text-amber-300' : 'text-rose-300'
+                className={`mt-1 font-display text-2xl font-bold ${
+                  netEnergy >= 0 ? 'text-green-600' : netEnergy >= -7 ? 'text-amber-600' : 'text-red-600'
                 }`}
               >
                 {netEnergy > 0 ? `+${netEnergy}` : netEnergy}{' '}
-                <span className="text-xs font-normal text-slate-400">
-                  ({netEnergy >= 0 ? 'พลังงานสะอาดเพียงพอ' : 'ใช้ไฟฟ้ามากกว่าระบบผลิตสะอาด'})
+                <span className="text-xs font-normal text-slate-500">
+                  ({netEnergy >= 0 ? 'พลังงานสะอาดเพียงพอ' : 'ใช้ไฟฟ้ามากกว่าระบบผลิต'})
                 </span>
               </div>
             </div>
           </div>
         </div>
 
-        {/* Review per Cause */}
+        {/* Review per Mission */}
         <div className="space-y-3">
           {CAUSES.map((cause, idx) => {
+            const mission = DISCOVERY_MISSIONS[idx];
             const sel = selections[cause.id];
             const techs = (sel?.techIds ?? []).map((id) => TECH_MAP[id]).filter(Boolean);
             return (
               <div
                 key={cause.id}
-                className="rounded-2xl border border-slate-800 bg-slate-900/90 p-4 shadow-md"
+                className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2.5">
-                    <span
-                      className="flex h-7 w-7 items-center justify-center rounded-lg font-display text-xs font-extrabold text-slate-950"
-                      style={{ backgroundColor: cause.color }}
-                    >
+                    <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-blue-600 font-display text-xs font-bold text-white">
                       {cause.order}
                     </span>
                     <div>
-                      <h3 className="text-sm font-bold text-white">{cause.title}</h3>
-                      <p className="text-[11px] text-slate-400">
-                        เลือกไว้ {techs.length} เทคโนโลยี
+                      <h3 className="text-sm font-bold text-slate-800">
+                        {mission?.mysteryTitle.replace(/^จุดสำรวจที่ \d+:\s*/, '') ?? cause.title}
+                      </h3>
+                      <p className="text-[11px] text-slate-500">
+                        {cause.shortTitle} • เลือกไว้ {techs.length} เทคโนโลยี
                       </p>
                     </div>
                   </div>
                   <button
                     type="button"
                     onClick={() => onEditCause(idx)}
-                    className="flex items-center gap-1 rounded-lg border border-slate-700 bg-slate-800 px-3 py-1.5 text-xs font-semibold text-cyan-200 hover:border-cyan-400/50"
+                    className="flex items-center gap-1 rounded-lg border border-slate-200 bg-[#F6F8FC] px-3 py-1.5 text-xs font-semibold text-blue-700 hover:bg-blue-50"
                   >
                     <Edit3 className="h-3.5 w-3.5" />
-                    แก้ไขด้านนี้
+                    แก้ไข
                   </button>
                 </div>
 
                 {techs.length === 0 ? (
-                  <div className="mt-3 rounded-xl border border-rose-500/40 bg-rose-500/10 p-3 text-xs text-rose-200">
-                    ยังไม่ได้เลือกเทคโนโลยีสำหรับด้านนี้ กรุณากลับไปเลือกอย่างน้อย 1 รายการ
+                  <div className="mt-3 rounded-xl border border-red-200 bg-red-50 p-3 text-xs text-red-700">
+                    ยังไม่ได้เลือกเทคโนโลยีสำหรับภารกิจนี้ กรุณากลับไปเลือกอย่างน้อย 1 รายการ
                   </div>
                 ) : (
                   <div className="mt-3 flex flex-wrap gap-2">
                     {techs.map((t) => (
                       <div
                         key={t.id}
-                        className="flex items-center gap-2 rounded-xl border border-slate-700/80 bg-slate-950/75 px-3 py-1.5"
+                        className="flex items-center gap-2 rounded-xl border border-slate-200 bg-[#F6F8FC] px-3 py-1.5"
                       >
                         <TechIllustration techId={t.id} category={t.category} className="h-7 w-7" />
                         <div>
-                          <div className="text-xs font-bold text-white">{t.name}</div>
-                          <div className="text-[10px] text-cyan-300">{t.cityVisual.label}</div>
+                          <div className="text-xs font-bold text-slate-800">{t.name}</div>
+                          <div className="text-[10px] text-slate-500">{t.cityVisual.label}</div>
                         </div>
                       </div>
                     ))}
                   </div>
                 )}
 
-                <div className="mt-3 rounded-xl border border-slate-800 bg-slate-950/50 px-3 py-2 text-xs">
-                  <span className="font-semibold text-slate-400">เหตุผลของกลุ่ม: </span>
+                <div className="mt-3 rounded-xl border border-slate-200 bg-[#F6F8FC] px-3 py-2 text-xs">
+                  <span className="font-semibold text-slate-500">เหตุผลของกลุ่ม: </span>
                   {sel?.rationale?.trim() ? (
-                    <span className="text-slate-200">{sel.rationale}</span>
+                    <span className="text-slate-700">{sel.rationale}</span>
                   ) : (
-                    <span className="italic text-amber-300">
-                      ยังไม่ได้ระบุเหตุผล (แนะนำให้เขียนสั้น ๆ เพื่อเพิ่มคะแนนด้านการคิดวิเคราะห์)
+                    <span className="italic text-amber-700">
+                      ยังไม่ได้ระบุเหตุผล (แนะนำให้เขียนสั้น ๆ เพื่อประกอบการประเมิน)
                     </span>
                   )}
                 </div>
@@ -191,16 +193,16 @@ export const ConfirmReviewPanel: React.FC<ConfirmReviewPanelProps> = ({
         </div>
 
         {/* Bottom Confirm Bar */}
-        <div className="flex items-center justify-between rounded-2xl border border-emerald-400/30 bg-emerald-500/10 p-4">
-          <div className="flex items-center gap-2 text-xs text-emerald-200">
-            <CheckCircle2 className="h-4 w-4 text-emerald-400" />
-            เมื่อยืนยันแล้ว ระบบจะเริ่มแอนิเมชันการเปลี่ยนแปลงเมือง 3D และประมวลผลกระทบทั้ง 3 ด้าน
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-green-200 bg-green-50 p-4">
+          <div className="flex items-center gap-2 text-xs font-medium text-green-800">
+            <CheckCircle2 className="h-4 w-4 text-green-600" />
+            เมื่อกดยืนยัน ระบบจะจำลองการเปลี่ยนแปลงเมือง 3 มิติ ประมวลผลกระทบ 3 ด้าน และแสดงความพึงพอใจผู้อยู่อาศัย
           </div>
           <button
             type="button"
             disabled={missingCauses.length > 0}
             onClick={onConfirmAndSimulate}
-            className="flex items-center gap-2 rounded-xl bg-gradient-to-r from-emerald-400 to-cyan-400 px-5 py-2.5 text-xs font-extrabold text-slate-950 transition hover:brightness-110 disabled:opacity-40"
+            className="flex items-center gap-2 rounded-xl bg-green-600 px-5 py-2.5 text-xs font-bold text-white shadow-sm hover:bg-green-700 disabled:opacity-40"
           >
             <Rocket className="h-4 w-4" />
             เริ่มจำลองเมือง 3D

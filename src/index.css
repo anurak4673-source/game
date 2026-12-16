@@ -9,34 +9,36 @@
     height: 100%;
     margin: 0;
     padding: 0;
+    background-color: #f6f8fc;
+    color: #1e293b;
     font-family: 'IBM Plex Sans Thai', system-ui, sans-serif;
   }
 }
 
-/* Custom sleek scrollbars */
+/* Light-theme subtle scrollbars */
 ::-webkit-scrollbar {
   width: 7px;
   height: 7px;
 }
 
 ::-webkit-scrollbar-track {
-  background: rgba(15, 23, 42, 0.5);
+  background: #f1f5f9;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(56, 189, 248, 0.35);
+  background: #cbd5e1;
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(56, 189, 248, 0.6);
+  background: #94a3b8;
 }
 
 /* Print-friendly report styling */
 @media print {
   body {
     background: #ffffff !important;
-    color: #0f172a !important;
+    color: #1e293b !important;
     overflow: visible !important;
   }
   .no-print {
@@ -47,19 +49,19 @@
     overflow: visible !important;
     height: auto !important;
     background: #ffffff !important;
-    color: #0f172a !important;
+    color: #1e293b !important;
   }
   .print-card {
     background: #ffffff !important;
     border: 1px solid #cbd5e1 !important;
-    color: #0f172a !important;
+    color: #1e293b !important;
     break-inside: avoid;
     box-shadow: none !important;
   }
   .print-text-dark {
-    color: #0f172a !important;
+    color: #1e293b !important;
   }
   .print-muted {
-    color: #475569 !important;
+    color: #64748b !important;
   }
 }

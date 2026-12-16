@@ -27,47 +27,47 @@ export const ZoneInspectorCard: React.FC<ZoneInspectorCardProps> = ({
     .filter((t): t is Technology => Boolean(t) && t.cityVisual.zone === zoneId);
 
   return (
-    <div className="pointer-events-auto absolute right-4 top-4 z-20 w-80 max-w-[calc(100%-2rem)] overflow-hidden rounded-2xl border border-cyan-400/35 bg-slate-950/90 shadow-2xl backdrop-blur-xl animate-slide-up">
-      <div className="flex items-start justify-between gap-2 border-b border-slate-800 p-3.5">
+    <div className="pointer-events-auto absolute right-4 top-4 z-30 w-80 max-w-[calc(100%-2rem)] overflow-hidden rounded-2xl border border-slate-200 bg-white/95 shadow-xl backdrop-blur-xl animate-slide-up">
+      <div className="flex items-start justify-between gap-2 border-b border-slate-200 bg-[#F6F8FC] p-3.5">
         <div className="flex items-center gap-2.5">
           <div
             className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl"
-            style={{ backgroundColor: `${zone.color}25`, border: `1px solid ${zone.color}66` }}
+            style={{ backgroundColor: `${zone.color}18`, border: `1px solid ${zone.color}55` }}
           >
             <Building2 className="h-4 w-4" style={{ color: zone.color }} />
           </div>
           <div>
-            <h3 className="text-sm font-bold text-white">{zone.name}</h3>
-            <p className="text-[11px] text-slate-400">{zone.subtitle}</p>
+            <h3 className="text-sm font-bold text-slate-800">{zone.name}</h3>
+            <p className="text-[11px] text-slate-500">{zone.subtitle}</p>
           </div>
         </div>
         <button
           type="button"
           onClick={onClose}
-          className="rounded-lg p-1 text-slate-400 hover:bg-slate-800 hover:text-white"
+          className="rounded-lg p-1 text-slate-400 hover:bg-slate-200/70 hover:text-slate-700"
         >
           <X className="h-4 w-4" />
         </button>
       </div>
 
       <div className="max-h-72 space-y-3 overflow-y-auto p-3.5 text-xs">
-        <p className="leading-relaxed text-slate-300">
+        <p className="leading-relaxed text-slate-600">
           {activeTechs.length > 0 ? zone.upgradedDescription : zone.baseDescription}
         </p>
 
         <div>
           <div className="mb-2 flex items-center justify-between">
-            <span className="flex items-center gap-1 font-semibold text-cyan-300">
+            <span className="flex items-center gap-1 font-bold text-blue-700">
               <Sparkles className="h-3.5 w-3.5" />
               เทคโนโลยีที่ติดตั้งในโซนนี้
             </span>
-            <span className="rounded-full bg-slate-800 px-2 py-0.5 text-[10px] font-bold text-slate-200">
+            <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-bold text-slate-700">
               {activeTechs.length} รายการ
             </span>
           </div>
 
           {activeTechs.length === 0 ? (
-            <div className="rounded-xl border border-dashed border-slate-700 bg-slate-900/60 p-3 text-center text-[11px] text-slate-400">
+            <div className="rounded-xl border border-dashed border-slate-300 bg-[#F6F8FC] p-3 text-center text-[11px] text-slate-500">
               ยังไม่มีการติดตั้งเทคโนโลยีใหม่ในโซนนี้
             </div>
           ) : (
@@ -77,7 +77,7 @@ export const ZoneInspectorCard: React.FC<ZoneInspectorCardProps> = ({
                   key={tech.id}
                   type="button"
                   onClick={() => onInspectTech(tech)}
-                  className="flex w-full items-center gap-2.5 rounded-xl border border-slate-800 bg-slate-900/80 p-2 text-left transition hover:border-cyan-400/50 hover:bg-slate-800"
+                  className="flex w-full items-center gap-2.5 rounded-xl border border-slate-200 bg-[#F6F8FC] p-2 text-left transition hover:border-blue-400 hover:bg-blue-50"
                 >
                   <TechIllustration
                     techId={tech.id}
@@ -85,8 +85,8 @@ export const ZoneInspectorCard: React.FC<ZoneInspectorCardProps> = ({
                     className="h-10 w-10 shrink-0"
                   />
                   <div className="min-w-0 flex-1">
-                    <div className="truncate font-semibold text-white">{tech.name}</div>
-                    <div className="truncate text-[10px] text-cyan-300">
+                    <div className="truncate font-bold text-slate-800">{tech.name}</div>
+                    <div className="truncate text-[10px] text-blue-600">
                       {tech.cityVisual.label}
                     </div>
                   </div>

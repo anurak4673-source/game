@@ -26,13 +26,19 @@ export type CityZoneId =
   | 'river'
   | 'agriculture';
 
+/**
+ * ขั้นตอนการเรียนรู้แบบ Discovery-Based Learning:
+ * welcome -> observe -> discover -> think -> select -> confirm -> simulate -> reflect -> summary
+ */
 export type GameStage =
   | 'welcome'
-  | 'mission'
+  | 'observe'
+  | 'discover'
+  | 'think'
   | 'select'
   | 'confirm'
   | 'simulate'
-  | 'analysis'
+  | 'reflect'
   | 'summary';
 
 export type CityOutcome = 'joyful' | 'explosion';
@@ -62,6 +68,79 @@ export interface CauseDefinition {
   guidingQuestion: string;
   color: string;
   recommendedCategories: TechCategoryId[];
+}
+
+export interface MissionEvidenceOption {
+  id: string;
+  label: string;
+  isRelevant: boolean;
+  feedback: string;
+}
+
+export interface DiscoveryMission {
+  id: CauseId;
+  order: number;
+  /** ชื่อภารกิจที่ไม่เฉลยชื่อปัจจัยตั้งแต่ต้น */
+  mysteryTitle: string;
+  locationLabel: string;
+  zoneId: CityZoneId;
+  hotspotPosition: [number, number, number];
+  /** ข้อมูลที่นักเรียนสังเกตเห็นได้ในฉากเมือง 3D (Step 1: Observe) */
+  observeClue: string;
+  citizenQuote: {
+    speaker: string;
+    role: string;
+    text: string;
+  };
+  /** หลักฐานเปรียบเทียบอดีตกับปัจจุบันและสถิติ (Step 2: Discover) */
+  pastVsPresent: {
+    pastLabel: string;
+    pastDetail: string;
+    presentLabel: string;
+    presentDetail: string;
+  };
+  stats: {
+    label: string;
+    value: string;
+    trend: 'up' | 'down' | 'alert';
+  }[];
+  discoverQuestions: string[];
+  evidenceOptions: MissionEvidenceOption[];
+  /** คำถามชี้นำเป็นลำดับจากง่ายไปยาก (Step 3: Think) */
+  thinkScaffoldQuestions: string[];
+  primaryFactor: CauseId;
+  relatedFactors: CauseId[];
+  /** ข้อความอธิบายองค์ความรู้ที่เปิดเผยหลังนักเรียนวิเคราะห์แล้ว */
+  conceptReveal: {
+    factorName: string;
+    coreConcept: string;
+    multiFactorNote: string;
+    exampleTechLabel: string;
+    exampleTechNote: string;
+  };
+}
+
+export interface MissionDiscoveryState {
+  causeId: CauseId;
+  selectedEvidenceIds: string[];
+  observationNote: string;
+}
+
+export interface MissionAnalysisState {
+  causeId: CauseId;
+  primaryFactor: CauseId | null;
+  secondaryFactors: CauseId[];
+  reasoning: string;
+  checked: boolean;
+}
+
+export interface ReflectionResponses {
+  causeSummary: string;
+  techResponse: string;
+  otherFactors: string;
+  tradeOffs: string;
+  nextIteration: string;
+  submitted: boolean;
 }
 
 export interface DimensionImpacts {
@@ -96,7 +175,7 @@ export interface Technology {
   solvableProblems: string[];
   benefits: string[];
   limitations: string[];
-  causeRelevance: Record<CauseId, number>; // 0 = low, 1 = partial, 2 = strong, 3 = primary
+  causeRelevance: Record<CauseId, number>;
   impacts: {
     society: DimensionImpacts;
     economy: DimensionImpacts;
@@ -105,9 +184,9 @@ export interface Technology {
   impactVector: TechImpactVector;
   cityVisual: TechCityVisual;
   accentColor: string;
-  investmentCost: number;   // 1..5
-  maintenanceCost: number;  // 1..5
-  energyBalance: number;    // -5 (consumes heavily) .. +5 (generates clean energy)
+  investmentCost: number;
+  maintenanceCost: number;
+  energyBalance: number;
   isHighRiskLegacy?: boolean;
 }
 
@@ -141,9 +220,9 @@ export interface AttributedImpact {
 export interface DimensionImpactReport {
   dimension: 'society' | 'economy' | 'environment';
   title: string;
-  positiveScore: number;   // 0..100
-  negativeScore: number;   // 0..100
-  netScore: number;        // 0..100
+  positiveScore: number;
+  negativeScore: number;
+  netScore: number;
   positiveItems: AttributedImpact[];
   negativeItems: AttributedImpact[];
   summary: string;
@@ -157,12 +236,12 @@ export interface HolisticSystemLink {
 
 export interface HolisticImpactSummary {
   outcome: CityOutcome;
-  citizenSatisfaction: number; // 0..100
+  citizenSatisfaction: number;
   citizenMood: CitizenMood;
   citizenMoodLabel: string;
-  totalPositiveScore: number; // average 0..100 across 3 dimensions
-  totalNegativeScore: number; // average 0..100 across 3 dimensions
-  netBalanceDelta: number;    // positive - negative
+  totalPositiveScore: number;
+  totalNegativeScore: number;
+  netBalanceDelta: number;
   headline: string;
   narrative: string;
   systemLinks: HolisticSystemLink[];
@@ -170,10 +249,10 @@ export interface HolisticImpactSummary {
 }
 
 export interface CityMetrics {
-  qualityOfLife: number;               // 0..100
-  economicStability: number;           // 0..100
-  environmentalSustainability: number; // 0..100
-  techDevelopment: number;             // 0..100
+  qualityOfLife: number;
+  economicStability: number;
+  environmentalSustainability: number;
+  techDevelopment: number;
 }
 
 export interface CauseScoreItem {
@@ -186,12 +265,15 @@ export interface CauseScoreItem {
   feedback: string;
 }
 
+/**
+ * เกณฑ์ประเมินความเข้าใจ 5 ด้าน รวม 100 คะแนน (PART 5)
+ */
 export interface RubricScores {
-  alignment: number;       // max 30
-  diversity: number;       // max 15
-  problemSolving: number;  // max 20
-  reflection: number;      // max 15
-  balance: number;         // max 20
+  observation: number;     // 1. การสังเกตและระบุความเปลี่ยนแปลง (max 15)
+  factorAnalysis: number;  // 2. การวิเคราะห์ความสัมพันธ์กับปัจจัยทั้ง 5 (max 25)
+  reasoning: number;       // 3. การอธิบายเหตุผลและใช้หลักฐานสนับสนุน (max 20)
+  techFit: number;         // 4. การเลือกเทคโนโลยีให้เหมาะสมกับบริบท (max 20)
+  impactBalance: number;   // 5. การวิเคราะห์และสมดุลผลกระทบ 3 ด้าน (max 20)
 }
 
 export interface ScoreBreakdown {
@@ -233,7 +315,11 @@ export interface GameSession {
   memberCount: number;
   currentStage: GameStage;
   activeCauseIndex: number;
+  observedHotspots: CauseId[];
+  discoveries: Record<CauseId, MissionDiscoveryState>;
+  analyses: Record<CauseId, MissionAnalysisState>;
   selections: Record<CauseId, CauseSelection>;
+  reflections: ReflectionResponses;
   simulationResult: SimulationResult | null;
   elapsedSeconds: number;
   createdAt: number;

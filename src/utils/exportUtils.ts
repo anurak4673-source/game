@@ -76,12 +76,12 @@ export function exportSessionAsCSV(session: GameSession) {
     rows.push(['ความยั่งยืนทางสิ่งแวดล้อม', result.cityMetrics.environmentalSustainability]);
     rows.push(['ระดับการพัฒนาเทคโนโลยี', result.cityMetrics.techDevelopment]);
     rows.push([]);
-    rows.push(['คะแนนแยกตามเกณฑ์การประเมิน']);
-    rows.push(['ความสอดคล้อง 5 สาเหตุ (/30)', result.score.rubric.alignment]);
-    rows.push(['ความหลากหลายและเหมาะสม (/15)', result.score.rubric.diversity]);
-    rows.push(['ความสามารถแก้ปัญหา (/20)', result.score.rubric.problemSolving]);
-    rows.push(['เหตุผลและความเข้าใจผลกระทบ (/15)', result.score.rubric.reflection]);
-    rows.push(['สมดุลสังคม-เศรษฐกิจ-สิ่งแวดล้อม (/20)', result.score.rubric.balance]);
+    rows.push(['คะแนนแยกตามเกณฑ์การประเมินความเข้าใจ (100 คะแนน)']);
+    rows.push(['1. การสังเกตและระบุความเปลี่ยนแปลง (/15)', result.score.rubric.observation]);
+    rows.push(['2. การวิเคราะห์ความสัมพันธ์กับปัจจัยทั้ง 5 (/25)', result.score.rubric.factorAnalysis]);
+    rows.push(['3. การอธิบายเหตุผลและใช้หลักฐานสนับสนุน (/20)', result.score.rubric.reasoning]);
+    rows.push(['4. ความเหมาะสมของเทคโนโลยีกับบริบท (/20)', result.score.rubric.techFit]);
+    rows.push(['5. การวิเคราะห์และสมดุลผลกระทบ 3 ด้าน (/20)', result.score.rubric.impactBalance]);
     rows.push([]);
   }
 

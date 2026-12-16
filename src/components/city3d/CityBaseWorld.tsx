@@ -869,10 +869,10 @@ export const CityBaseWorld: React.FC<CityBaseWorldProps> = ({
                   e.stopPropagation();
                   onSelectZone(zone.id);
                 }}
-                className={`pointer-events-auto whitespace-nowrap rounded-full border px-2.5 py-1 text-[11px] font-semibold shadow-lg backdrop-blur-md transition-all hover:scale-105 ${
+                className={`pointer-events-auto whitespace-nowrap rounded-full border px-2.5 py-1 text-[11px] font-semibold shadow-md backdrop-blur-md transition-all hover:scale-105 ${
                   isSelected
-                    ? 'border-cyan-300 bg-cyan-500/90 text-slate-950 ring-2 ring-cyan-300/60'
-                    : 'border-white/25 bg-slate-950/80 text-slate-100 hover:border-cyan-400/70'
+                    ? 'border-blue-600 bg-blue-600 text-white ring-2 ring-blue-300'
+                    : 'border-slate-200 bg-white/92 text-slate-800 hover:border-blue-400'
                 }`}
               >
                 <span

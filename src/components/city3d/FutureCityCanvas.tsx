@@ -3,9 +3,11 @@ import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { OrbitControls } from '@react-three/drei';
 import * as THREE from 'three';
 import type { OrbitControls as OrbitControlsImpl } from 'three-stdlib';
-import { Eye, EyeOff, Flame, Maximize2, RefreshCw, RotateCcw, Sparkles } from 'lucide-react';
+import { Check, Eye, EyeOff, Flame, MapPin, Maximize2, RefreshCw, RotateCcw, Sparkles } from 'lucide-react';
+import { Html } from '@react-three/drei';
+import { DISCOVERY_MISSIONS } from '../../data/discoveryMissions';
 import { ZONE_MAP } from '../../data/zones';
-import type { CitizenMood, CityOutcome, CityZoneId } from '../../types/game';
+import type { CauseId, CitizenMood, CityOutcome, CityZoneId } from '../../types/game';
 import { CityBaseWorld } from './CityBaseWorld';
 import { TransportTech3D } from './TransportTech3D';
 import { IndustryEnergyTech3D } from './IndustryEnergyTech3D';
@@ -161,9 +163,9 @@ class WebGLErrorBoundary extends React.Component<
   render() {
     if (this.state.hasError) {
       return (
-        <div className="flex h-full w-full flex-col items-center justify-center bg-slate-900 p-6 text-center text-slate-200">
-          <p className="text-lg font-semibold text-cyan-300">ไม่สามารถแสดงผล WebGL 3D บนอุปกรณ์นี้ได้</p>
-          <p className="mt-2 max-w-md text-sm text-slate-400">
+        <div className="flex h-full w-full flex-col items-center justify-center bg-[#F6F8FC] p-6 text-center text-slate-700">
+          <p className="text-lg font-bold text-blue-700">ไม่สามารถแสดงผล WebGL 3D บนอุปกรณ์นี้ได้</p>
+          <p className="mt-2 max-w-md text-sm text-slate-500">
             กรุณาตรวจสอบว่าเบราว์เซอร์เปิดใช้งาน Hardware Acceleration และรองรับ WebGL
           </p>
         </div>
@@ -183,6 +185,11 @@ interface FutureCityCanvasProps {
   onToggleZoneLabels: () => void;
   inspectedZone: CityZoneId | null;
   onSelectZone: (zoneId: CityZoneId) => void;
+  /** โหมดสำรวจเมือง (Step 1: Observe) แสดงจุดสำรวจ 5 จุดโดยไม่เฉลยชื่อปัจจัย */
+  observeMode?: boolean;
+  observedHotspots?: CauseId[];
+  activeHotspotId?: CauseId | null;
+  onSelectHotspot?: (causeId: CauseId) => void;
   interactiveControls?: boolean;
   autoRotateDefault?: boolean;
   onReplayBuild?: () => void;
@@ -200,6 +207,10 @@ export const FutureCityCanvas: React.FC<FutureCityCanvasProps> = ({
   onToggleZoneLabels,
   inspectedZone,
   onSelectZone,
+  observeMode = false,
+  observedHotspots = [],
+  activeHotspotId = null,
+  onSelectHotspot,
   interactiveControls = true,
   autoRotateDefault = false,
   onReplayBuild,
@@ -223,6 +234,7 @@ export const FutureCityCanvas: React.FC<FutureCityCanvasProps> = ({
   }, [selectedTechIds]);
 
   const handleZoneClick = (zoneId: CityZoneId) => {
+    if (observeMode) return;
     onSelectZone(zoneId);
     const meta = ZONE_MAP[zoneId];
     if (meta && interactiveControls) {
@@ -233,61 +245,64 @@ export const FutureCityCanvas: React.FC<FutureCityCanvasProps> = ({
     }
   };
 
+  const handleHotspotClick = (causeId: CauseId, position: [number, number, number]) => {
+    setAutoRotate(false);
+    setFocusTarget(position);
+    setPreset('focus');
+    setPresetVersion((v) => v + 1);
+    onSelectHotspot?.(causeId);
+  };
+
   const isExplosion = outcomeMode === 'explosion';
   const isJoyful = outcomeMode === 'joyful';
 
+  // Light-theme bright daylight sky (switches to dark crimson only in explosion crisis)
   const skyColor = isExplosion
-    ? '#2b0d0d'
+    ? '#451212'
     : isJoyful
-      ? '#0f3666'
-      : envScore >= 68
-        ? '#0f2d52'
-        : envScore >= 50
-          ? '#162844'
-          : '#263248';
+      ? '#CFE7FF'
+      : envScore >= 60
+        ? '#DCEBFF'
+        : '#E6EEF8';
   const fogColor = isExplosion
-    ? '#3b1111'
+    ? '#5C1919'
     : isJoyful
-      ? '#15447a'
-      : envScore >= 68
-        ? '#133763'
-        : envScore >= 50
-          ? '#1b2e4b'
-          : '#2d3748';
-  const isClean = !isExplosion && envScore >= 60;
+      ? '#D7ECFF'
+      : '#E8F0FA';
+  const isClean = !isExplosion && envScore >= 55;
 
   return (
-    <div className="relative h-full w-full overflow-hidden">
+    <div className="relative h-full w-full overflow-hidden bg-[#DCEBFF]">
       <WebGLErrorBoundary>
         <Canvas
           id={canvasId}
           shadows
-          dpr={[1, 2]}
+          dpr={[1, 1.75]}
           camera={{ position: [31, 24, 31], fov: 42, near: 0.5, far: 210 }}
-          gl={{ antialias: true, preserveDrawingBuffer: true }}
+          gl={{ antialias: true, preserveDrawingBuffer: true, powerPreference: 'high-performance' }}
         >
           <color attach="background" args={[skyColor]} />
-          <fog attach="fog" args={[fogColor, 62, 138]} />
+          <fog attach="fog" args={[fogColor, 66, 148]} />
 
-          {/* Dynamic Lighting tailored to City Outcome */}
+          {/* Crisp Daylight Lighting matched to Light Theme */}
           <ambientLight
-            intensity={isExplosion ? 0.55 : isJoyful ? 0.8 : 0.68}
-            color={isExplosion ? '#fca5a5' : '#dbeafe'}
+            intensity={isExplosion ? 0.55 : 0.85}
+            color={isExplosion ? '#fca5a5' : '#ffffff'}
           />
           <hemisphereLight
             args={[
-              isExplosion ? '#f87171' : '#bae6fd',
-              isExplosion ? '#1c1917' : '#334155',
-              isExplosion ? 0.45 : 0.6,
+              isExplosion ? '#f87171' : '#e0f2fe',
+              isExplosion ? '#1c1917' : '#cbd5e1',
+              isExplosion ? 0.45 : 0.72,
             ]}
           />
           <directionalLight
             position={[26, 38, 22]}
-            intensity={isExplosion ? 1.2 : isJoyful ? 1.65 : 1.45}
-            color={isExplosion ? '#fdba74' : '#fff7ed'}
+            intensity={isExplosion ? 1.2 : 1.55}
+            color={isExplosion ? '#fdba74' : '#fffbeb'}
             castShadow
-            shadow-mapSize-width={2048}
-            shadow-mapSize-height={2048}
+            shadow-mapSize-width={1536}
+            shadow-mapSize-height={1536}
             shadow-camera-left={-32}
             shadow-camera-right={32}
             shadow-camera-top={32}
@@ -296,14 +311,14 @@ export const FutureCityCanvas: React.FC<FutureCityCanvasProps> = ({
           />
           <directionalLight
             position={[-22, 16, -20]}
-            intensity={isExplosion ? 0.68 : 0.5}
-            color={isExplosion ? '#ef4444' : '#38bdf8'}
+            intensity={isExplosion ? 0.65 : 0.45}
+            color={isExplosion ? '#ef4444' : '#93c5fd'}
           />
 
           {/* Glowing Sun / Crisis Red Orb in the Horizon Sky */}
           <mesh position={[34, 28, -36]}>
             <sphereGeometry args={[3.6, 20, 20]} />
-            <meshBasicMaterial color={isExplosion ? '#f97316' : '#fef08a'} />
+            <meshBasicMaterial color={isExplosion ? '#f97316' : '#fde047'} />
           </mesh>
 
           <FloatingClouds clean={isClean} crisis={isExplosion} />
@@ -312,10 +327,48 @@ export const FutureCityCanvas: React.FC<FutureCityCanvasProps> = ({
             selectedTechIds={selectedSet}
             envScore={envScore}
             outcomeMode={outcomeMode}
-            showZoneLabels={showZoneLabels && interactiveControls}
+            showZoneLabels={showZoneLabels && interactiveControls && !observeMode}
             inspectedZone={inspectedZone}
             onSelectZone={handleZoneClick}
           />
+
+          {/* Interactive 5 Observation Hotspots during Step 1 (Observe) */}
+          {observeMode &&
+            DISCOVERY_MISSIONS.map((mission) => {
+              const visited = observedHotspots.includes(mission.id);
+              const active = activeHotspotId === mission.id;
+              return (
+                <Html
+                  key={mission.id}
+                  position={[mission.hotspotPosition[0], 5.6, mission.hotspotPosition[2]]}
+                  center
+                  distanceFactor={32}
+                  zIndexRange={[12, 0]}
+                >
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      handleHotspotClick(mission.id, mission.hotspotPosition);
+                    }}
+                    className={`pointer-events-auto flex items-center gap-1.5 whitespace-nowrap rounded-full border px-3 py-1.5 text-xs font-bold shadow-lg transition-all hover:scale-105 ${
+                      active
+                        ? 'border-blue-600 bg-blue-600 text-white ring-4 ring-blue-300/60'
+                        : visited
+                          ? 'border-green-500 bg-white/95 text-green-700'
+                          : 'border-blue-400 bg-white/95 text-blue-700 animate-pulse'
+                    }`}
+                  >
+                    {visited ? (
+                      <Check className="h-3.5 w-3.5 text-green-600" />
+                    ) : (
+                      <MapPin className="h-3.5 w-3.5 text-blue-600" />
+                    )}
+                    จุดสำรวจที่ {mission.order}
+                  </button>
+                </Html>
+              );
+            })}
           <TransportTech3D
             selectedTechIds={selectedSet}
             buildOrderMap={buildOrderMap}
@@ -351,17 +404,17 @@ export const FutureCityCanvas: React.FC<FutureCityCanvasProps> = ({
         </Canvas>
       </WebGLErrorBoundary>
 
-      {/* Camera & View Controls Toolbar */}
+      {/* Light-Theme Camera & View Controls Toolbar */}
       {interactiveControls && (
         <div className="pointer-events-none absolute bottom-4 left-4 z-20 flex flex-wrap items-center gap-2">
-          <div className="pointer-events-auto flex items-center gap-1 rounded-xl border border-cyan-400/30 bg-slate-950/85 p-1.5 shadow-xl backdrop-blur-md">
+          <div className="pointer-events-auto flex items-center gap-1 rounded-xl border border-slate-200 bg-white/92 p-1.5 shadow-lg backdrop-blur-md">
             <button
               type="button"
               onClick={() => {
                 setPreset('default');
                 setPresetVersion((v) => v + 1);
               }}
-              className="flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium text-slate-200 transition hover:bg-cyan-500/20 hover:text-cyan-200"
+              className="flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium text-slate-700 transition hover:bg-blue-50 hover:text-blue-700"
               title="กลับสู่มุมมองเริ่มต้น"
             >
               <RotateCcw className="h-3.5 w-3.5" />
@@ -373,7 +426,7 @@ export const FutureCityCanvas: React.FC<FutureCityCanvasProps> = ({
                 setPreset('top');
                 setPresetVersion((v) => v + 1);
               }}
-              className="flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium text-slate-200 transition hover:bg-cyan-500/20 hover:text-cyan-200"
+              className="flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium text-slate-700 transition hover:bg-blue-50 hover:text-blue-700"
               title="มุมมองภาพรวมด้านบน"
             >
               <Maximize2 className="h-3.5 w-3.5" />
@@ -384,35 +437,37 @@ export const FutureCityCanvas: React.FC<FutureCityCanvasProps> = ({
               onClick={() => setAutoRotate((r) => !r)}
               className={`flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium transition ${
                 autoRotate
-                  ? 'bg-cyan-500/25 text-cyan-300'
-                  : 'text-slate-200 hover:bg-cyan-500/20 hover:text-cyan-200'
+                  ? 'bg-blue-100 text-blue-700'
+                  : 'text-slate-700 hover:bg-blue-50 hover:text-blue-700'
               }`}
               title="หมุนชมเมืองอัตโนมัติ"
             >
               <RefreshCw className={`h-3.5 w-3.5 ${autoRotate ? 'animate-spin' : ''}`} />
               หมุนอัตโนมัติ
             </button>
-            <button
-              type="button"
-              onClick={onToggleZoneLabels}
-              className={`flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium transition ${
-                showZoneLabels
-                  ? 'bg-emerald-500/20 text-emerald-300'
-                  : 'text-slate-300 hover:bg-slate-800'
-              }`}
-              title="แสดง/ซ่อนป้ายชื่อโซนในเมือง"
-            >
-              {showZoneLabels ? <Eye className="h-3.5 w-3.5" /> : <EyeOff className="h-3.5 w-3.5" />}
-              ป้ายโซน
-            </button>
+            {!observeMode && (
+              <button
+                type="button"
+                onClick={onToggleZoneLabels}
+                className={`flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium transition ${
+                  showZoneLabels
+                    ? 'bg-green-50 text-green-700'
+                    : 'text-slate-600 hover:bg-slate-100'
+                }`}
+                title="แสดง/ซ่อนป้ายชื่อโซนในเมือง"
+              >
+                {showZoneLabels ? <Eye className="h-3.5 w-3.5" /> : <EyeOff className="h-3.5 w-3.5" />}
+                ป้ายโซน
+              </button>
+            )}
             {showReplayButton && onReplayBuild && (
               <button
                 type="button"
                 onClick={onReplayBuild}
                 className={`flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-semibold transition ${
                   isExplosion
-                    ? 'bg-rose-500/25 text-rose-200 hover:bg-rose-500/40'
-                    : 'bg-amber-500/20 text-amber-200 hover:bg-amber-500/35'
+                    ? 'bg-red-50 text-red-700 hover:bg-red-100'
+                    : 'bg-amber-50 text-amber-800 hover:bg-amber-100'
                 }`}
               >
                 {isExplosion ? (
@@ -429,8 +484,8 @@ export const FutureCityCanvas: React.FC<FutureCityCanvasProps> = ({
               </button>
             )}
           </div>
-          <div className="hidden rounded-lg border border-white/10 bg-slate-950/75 px-3 py-1.5 text-[11px] text-slate-300 backdrop-blur-md xl:block">
-            ลากซ้าย: หมุนกล้อง • เลื่อนลูกกลิ้ง: ซูม • ลากขวา: เลื่อนมุมมอง • คลิกอาคาร: ดูข้อมูลโซน
+          <div className="hidden rounded-lg border border-slate-200 bg-white/85 px-3 py-1.5 text-[11px] text-slate-600 shadow-sm backdrop-blur-md xl:block">
+            ลากซ้าย: หมุนกล้อง • ลูกกลิ้ง: ซูม • ลากขวา: เลื่อนมุมมอง
           </div>
         </div>
       )}

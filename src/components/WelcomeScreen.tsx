@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import {
   ArrowRight,
-  Cpu,
+  Compass,
   History,
   Play,
   ShieldCheck,
@@ -39,7 +39,7 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!groupName.trim()) {
-      setError('กรุณากรอกชื่อกลุ่มก่อนเริ่มภารกิจ');
+      setError('กรุณากรอกชื่อกลุ่มก่อนเริ่มสำรวจเมือง');
       return;
     }
     setError('');
@@ -49,25 +49,25 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
   return (
     <div className="pointer-events-none relative z-20 flex h-full w-full flex-col justify-between p-5 sm:p-8">
       {/* Top Floating Controls */}
-      <div className="flex items-center justify-between">
-          <div className="pointer-events-auto inline-flex items-center gap-2 rounded-full border border-cyan-400/35 bg-slate-950/75 px-3.5 py-1.5 text-xs font-medium text-cyan-200 backdrop-blur-md">
-          <Sparkles className="h-3.5 w-3.5 text-cyan-400" />
-          บทที่ 4 การเปลี่ยนแปลงของเทคโนโลยี • สื่อการเรียนรู้ 3 มิติระดับมัธยมศึกษา
+      <div className="flex items-center justify-between gap-2">
+        <div className="pointer-events-auto inline-flex items-center gap-2 rounded-full border border-blue-200 bg-white/92 px-3.5 py-1.5 text-xs font-semibold text-blue-700 shadow-sm backdrop-blur-md">
+          <Sparkles className="h-3.5 w-3.5 text-blue-600" />
+          การออกแบบและเทคโนโลยี ม.4 • การเปลี่ยนแปลงของเทคโนโลยี
         </div>
 
         <div className="pointer-events-auto flex items-center gap-2">
           <button
             type="button"
             onClick={onOpenHistory}
-            className="flex items-center gap-1.5 rounded-xl border border-white/15 bg-slate-950/80 px-3.5 py-2 text-xs font-semibold text-slate-100 backdrop-blur-md transition hover:border-cyan-400/60 hover:text-cyan-200"
+            className="flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white/92 px-3.5 py-2 text-xs font-semibold text-slate-700 shadow-sm backdrop-blur-md transition hover:border-blue-300 hover:text-blue-700"
           >
-            <History className="h-4 w-4 text-cyan-300" />
+            <History className="h-4 w-4 text-blue-600" />
             ประวัติการเล่น ({historyCount})
           </button>
           <button
             type="button"
             onClick={onToggleSound}
-            className="rounded-xl border border-white/15 bg-slate-950/80 p-2 text-cyan-300 backdrop-blur-md transition hover:border-cyan-400/60"
+            className="rounded-xl border border-slate-200 bg-white/92 p-2 text-blue-600 shadow-sm backdrop-blur-md transition hover:border-blue-300"
             title={soundEnabled ? 'ปิดเสียงประกอบ' : 'เปิดเสียงประกอบ'}
           >
             {soundEnabled ? <Volume2 className="h-4 w-4" /> : <VolumeX className="h-4 w-4 text-slate-400" />}
@@ -75,43 +75,40 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
         </div>
       </div>
 
-      {/* Main Center Hero / Group Registration Card */}
-      <div className="my-auto flex w-full max-w-xl flex-col">
-        <div className="pointer-events-auto rounded-3xl border border-cyan-400/30 bg-slate-950/82 p-6 shadow-2xl backdrop-blur-xl sm:p-8 animate-slide-up">
-          <div className="inline-flex items-center gap-2 rounded-lg bg-cyan-500/15 px-3 py-1 text-xs font-bold tracking-wider text-cyan-300">
-            <Cpu className="h-4 w-4" />
-            3D EDUCATIONAL SIMULATION GAME
+      {/* Main Light-Theme Frosted Hero Card */}
+      <div className="my-auto flex w-full max-w-lg flex-col">
+        <div className="pointer-events-auto rounded-3xl border border-slate-200/90 bg-white/92 p-7 shadow-xl backdrop-blur-xl animate-slide-up">
+          <div className="inline-flex items-center gap-1.5 rounded-lg bg-blue-50 px-3 py-1 text-xs font-bold tracking-wide text-blue-700">
+            <Compass className="h-3.5 w-3.5" />
+            DISCOVERY-BASED 3D SIMULATION
           </div>
 
-          <h1 className="mt-3 font-display text-3xl font-extrabold leading-tight tracking-tight text-white sm:text-4xl">
+          <h1 className="mt-3 font-display text-3xl font-extrabold leading-tight tracking-tight text-slate-900 sm:text-4xl">
             FUTURE CITY
-            <span className="block bg-gradient-to-r from-cyan-300 via-sky-400 to-emerald-300 bg-clip-text text-transparent">
-              TECHNOLOGY EVOLUTION
-            </span>
+            <span className="block text-blue-600">TECHNOLOGY EVOLUTION</span>
           </h1>
 
-          <p className="mt-3 text-sm leading-relaxed text-slate-300">
-            รับบทบาท <strong className="text-white">คณะกรรมการพัฒนาเมืองแห่งอนาคต</strong>{' '}
-            เรียนรู้สาเหตุของการเปลี่ยนแปลงเทคโนโลยี 5 ด้าน และวิเคราะห์ผลกระทบแบบองค์รวมจากคลังเทคโนโลยี 40 รายการ
-            หากสร้างสมดุลได้เมืองจะเบ่งบานสนุกสนาน แต่หากผลลบมากกว่าผลบวกเมืองจะเกิดวิกฤตระเบิด!
+          <p className="mt-3 text-sm leading-relaxed text-slate-600">
+            สำรวจเมืองแห่งอนาคต 3 มิติร่วมกับเพื่อนในกลุ่ม ค้นพบความเปลี่ยนแปลงของสังคม
+            วิเคราะห์ปัจจัยที่ผลักดันให้เกิดเทคโนโลยี เลือกแนวทางพัฒนาเมือง และเรียนรู้ผลกระทบอย่างรอบด้าน
           </p>
 
           {!showSetup ? (
-            <div className="mt-6 space-y-3">
-              <div className="flex flex-wrap gap-3">
+            <div className="mt-6 space-y-4">
+              <div className="flex flex-wrap gap-2.5">
                 <button
                   type="button"
                   onClick={() => setShowSetup(true)}
-                  className="flex flex-1 items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-cyan-400 to-emerald-400 px-6 py-3.5 text-sm font-extrabold text-slate-950 shadow-lg shadow-cyan-500/25 transition hover:brightness-110"
+                  className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-blue-600 px-6 py-3.5 text-sm font-bold text-white shadow-md shadow-blue-600/20 transition hover:bg-blue-700"
                 >
                   <Play className="h-4 w-4 fill-current" />
-                  เริ่มเกมใหม่
+                  เริ่มภารกิจใหม่
                 </button>
                 {latestSession && (
                   <button
                     type="button"
                     onClick={() => onContinueSession(latestSession)}
-                    className="flex items-center justify-center gap-2 rounded-2xl border border-cyan-400/45 bg-cyan-500/15 px-5 py-3.5 text-sm font-bold text-cyan-200 transition hover:bg-cyan-500/25"
+                    className="flex items-center justify-center gap-1.5 rounded-xl border border-blue-200 bg-blue-50 px-4 py-3.5 text-sm font-bold text-blue-700 transition hover:bg-blue-100"
                   >
                     เล่นต่อ: {latestSession.groupName}
                     <ArrowRight className="h-4 w-4" />
@@ -119,26 +116,27 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
                 )}
               </div>
 
-              <div className="grid grid-cols-3 gap-2 pt-2 text-center text-[11px] text-slate-300">
-                <div className="rounded-xl border border-slate-800 bg-slate-900/75 p-2.5">
-                  <div className="font-display text-base font-bold text-cyan-300">5 ด้าน</div>
-                  สาเหตุการเปลี่ยนแปลง
+              {/* Clean 3-stat summary */}
+              <div className="grid grid-cols-3 gap-2.5 pt-1 text-center text-[11px] text-slate-500">
+                <div className="rounded-xl border border-slate-200 bg-[#F6F8FC] p-2.5">
+                  <div className="font-display text-base font-bold text-blue-600">6 ขั้นตอน</div>
+                  สืบเสาะและค้นพบ
                 </div>
-                <div className="rounded-xl border border-slate-800 bg-slate-900/75 p-2.5">
-                  <div className="font-display text-base font-bold text-emerald-300">40 รายการ</div>
+                <div className="rounded-xl border border-slate-200 bg-[#F6F8FC] p-2.5">
+                  <div className="font-display text-base font-bold text-green-600">40 รายการ</div>
                   คลังเทคโนโลยี 3D
                 </div>
-                <div className="rounded-xl border border-slate-800 bg-slate-900/75 p-2.5">
-                  <div className="font-display text-base font-bold text-amber-300">100% Local</div>
-                  บันทึกออฟไลน์ในเครื่อง
+                <div className="rounded-xl border border-slate-200 bg-[#F6F8FC] p-2.5">
+                  <div className="font-display text-base font-bold text-slate-700">100% Local</div>
+                  เล่นออฟไลน์ในเครื่อง
                 </div>
               </div>
             </div>
           ) : (
-            <form onSubmit={handleSubmit} className="mt-5 space-y-4 border-t border-slate-800 pt-5 animate-fade-in">
+            <form onSubmit={handleSubmit} className="mt-5 space-y-4 border-t border-slate-200 pt-5 animate-fade-in">
               <div>
-                <label htmlFor="group-name-input" className="block text-xs font-semibold text-cyan-200">
-                  ชื่อกลุ่มพัฒนาเมือง <span className="text-rose-400">*</span>
+                <label htmlFor="group-name-input" className="block text-xs font-bold text-slate-700">
+                  ชื่อกลุ่มพัฒนาเมือง <span className="text-red-600">*</span>
                 </label>
                 <input
                   id="group-name-input"
@@ -150,19 +148,19 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
                     setGroupName(e.target.value);
                     if (error) setError('');
                   }}
-                  placeholder="เช่น กลุ่มนวัตกร ม.4/1 หรือ ทีม EcoFuture"
-                  className="mt-1.5 w-full rounded-xl border border-slate-700 bg-slate-900/90 px-4 py-2.5 text-sm text-white placeholder-slate-500 focus:border-cyan-400 focus:outline-none focus:ring-2 focus:ring-cyan-400/25"
+                  placeholder="เช่น กลุ่มนวัตกร ม.4/1"
+                  className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-800 placeholder-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
                 />
-                {error && <p className="mt-1 text-xs text-rose-400">{error}</p>}
+                {error && <p className="mt-1 text-xs font-medium text-red-600">{error}</p>}
               </div>
 
               <div>
-                <label className="flex items-center justify-between text-xs font-semibold text-cyan-200">
+                <label className="flex items-center justify-between text-xs font-bold text-slate-700">
                   <span className="flex items-center gap-1.5">
-                    <Users className="h-3.5 w-3.5" />
+                    <Users className="h-3.5 w-3.5 text-blue-600" />
                     จำนวนสมาชิกในกลุ่ม
                   </span>
-                  <span className="rounded-md bg-cyan-500/20 px-2 py-0.5 font-display text-sm font-bold text-cyan-300">
+                  <span className="rounded-md bg-blue-50 px-2 py-0.5 font-display text-sm font-bold text-blue-700">
                     {memberCount} คน
                   </span>
                 </label>
@@ -174,8 +172,8 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
                       onClick={() => setMemberCount(n)}
                       className={`h-9 w-9 rounded-xl text-xs font-bold transition ${
                         memberCount === n
-                          ? 'bg-cyan-400 text-slate-950 shadow-md shadow-cyan-400/30'
-                          : 'border border-slate-700 bg-slate-900 text-slate-300 hover:border-cyan-400/50'
+                          ? 'bg-blue-600 text-white shadow-sm'
+                          : 'border border-slate-200 bg-[#F6F8FC] text-slate-600 hover:border-blue-300'
                       }`}
                     >
                       {n}
@@ -188,15 +186,15 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
                 <button
                   type="button"
                   onClick={() => setShowSetup(false)}
-                  className="rounded-xl border border-slate-700 px-4 py-3 text-xs font-semibold text-slate-300 hover:bg-slate-800"
+                  className="rounded-xl border border-slate-200 bg-white px-4 py-3 text-xs font-semibold text-slate-600 hover:bg-slate-50"
                 >
                   ย้อนกลับ
                 </button>
                 <button
                   type="submit"
-                  className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-cyan-400 to-emerald-400 px-5 py-3 text-sm font-extrabold text-slate-950 shadow-lg shadow-cyan-500/25 transition hover:brightness-110"
+                  className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-blue-600 px-5 py-3 text-sm font-bold text-white shadow-md shadow-blue-600/20 transition hover:bg-blue-700"
                 >
-                  เริ่มภารกิจ
+                  เริ่มสำรวจเมือง 3 มิติ
                   <ArrowRight className="h-4 w-4" />
                 </button>
               </div>
@@ -205,11 +203,11 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
         </div>
       </div>
 
-      {/* Bottom Privacy / Local-First Note */}
-      <div className="flex items-center justify-between text-[11px] text-slate-300">
-        <span className="pointer-events-auto inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-slate-950/75 px-3 py-1 backdrop-blur-md">
-          <ShieldCheck className="h-3.5 w-3.5 text-emerald-400" />
-          1 กลุ่มต่อ 1 เครื่อง • ไม่ต้องสมัครสมาชิก • ทำงานแบบออฟไลน์และบันทึกอัตโนมัติ
+      {/* Bottom Privacy Note */}
+      <div className="flex items-center justify-between text-[11px] text-slate-600">
+        <span className="pointer-events-auto inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white/90 px-3 py-1 shadow-sm backdrop-blur-md">
+          <ShieldCheck className="h-3.5 w-3.5 text-green-600" />
+          1 กลุ่มต่อ 1 เครื่อง • ไม่ต้องสมัครสมาชิก • บันทึกอัตโนมัติในเครื่อง
         </span>
       </div>
     </div>
